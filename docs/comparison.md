@@ -1,6 +1,7 @@
 # Each version measured
 
 How each version of Codist did on the same tests, newest last. Jump to:
+[real bugs and their fixes, v0.12.0](#real-bugs-and-their-fixes-v0120-2026-11-27-to-29),
 [v0.11.2 against v0.12.0](#v0112-against-v0120-2026-11-26-and-27),
 [real bugs, v0.9.0](#real-bugs-v090-2026-11-18),
 [v0.8.0 against v0.7.0](#v080-against-v070-2026-11-15-and-16-qwen359b-clean-runs),
@@ -245,3 +246,32 @@ difference is the rules, not the model's mood; files whose first reading had fai
   compiler's errors.
 
 Plan, research and every replay: [abxengg/codist#19](https://github.com/abxengg/codist/issues/19).
+
+## Real bugs and their fixes, v0.12.0 (2026-11-27 to 29)
+
+The same 119 real bugs as [v0.9.0](#real-bugs-v090-2026-11-18), reviewed once by codist-review v0.14.0 (Codist
+v0.12.0) with `qwen3.5:9b`. New: each **fixed version** was reviewed too, so every alarm on it is on code that is right.
+7.7 hours, about 2.1 minutes a bug and 1.8 a fixed version.
+
+| Bugs of 119 | v0.12.0 | v0.9.0 |
+|---|---|---|
+| A finding within 3 lines of the bug | 65 | 67 |
+| **Named the bug** | **45** | 49 |
+| Named, shown as an alarm (not a note) | **41** | 28 |
+| Related point near it | 10 | 12 |
+| Right line, wrong reason | 10 | 6 |
+
+| Fixed versions (right code), of 115 read | |
+|---|---|
+| With an alarm from the model | **27** (35 alarms) |
+| With an alarm from the path-count check | 28 (34 alarms) |
+| With any alarm | 53 (69 alarms) |
+
+- **What changed:** the filters stopped hiding bugs the model found, so 41 of the 45 named bugs are alarms, not notes.
+- **Named, 45 against 49:** one reading of a small model varies. 37 bugs are named in both runs; together 57 of 119.
+- **False alarms on real code:** the model raised an alarm on 27 of 115 versions that are right (23%), far more than
+  on the labs (2 of 14 clean commits). Half of all alarms on right code come from the path-count check, which flags a
+  long method whether or not it has a bug.
+- Labels are one reader's judgement against the real fix. Details:
+  [codist-eval review/RESULTS.md](https://github.com/abxengg/codist-eval/blob/main/review/RESULTS.md),
+  [codist-eval#3](https://github.com/abxengg/codist-eval/issues/3).

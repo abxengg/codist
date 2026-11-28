@@ -56,10 +56,11 @@ five bugs the model had found and Codist's own filters had hidden. What changed 
 each change: [abxengg/codist#19](https://github.com/abxengg/codist/issues/19).
 
 **Real bugs.** 119 bugs from real Java projects (Defects4J and GitBug-Java), each put back into its project and
-reviewed once from scratch. The model **named the bug in 49 of 119**, was near it with a related point in 12 more,
-and showed 28 of the 49 as alarms rather than notes. Real bugs are much harder than planted ones; quote 49 of 119, not
-60 of 62. Labels are one reader's judgement, and the fixed versions were not reviewed, so this run gives no
-false-alarm rate. Details in [docs/comparison.md](docs/comparison.md#real-bugs-v090-2026-11-18).
+reviewed once from scratch, and each fixed version reviewed too. The model **named the bug in 45 of 119**, 41 of them
+as alarms rather than notes, and was near it with a related point in 10 more. On the 115 fixed versions, code that is
+right, **the model raised an alarm on 27** (23%), and a check that flags long methods on 28. Real bugs are much harder
+than planted ones; quote 45 of 119, not 60 of 62. Labels are one reader's judgement. Details in
+[docs/comparison.md](docs/comparison.md#real-bugs-and-their-fixes-v0120-2026-11-27-to-29).
 
 Code checks alone, with no model, find 11 of 19, 9 of 24 and 5 of 19 of the planted bugs, and at most 6 of the real
 ones: they are exact, not broad. The model finds the bugs that need reading the change against your rules.
