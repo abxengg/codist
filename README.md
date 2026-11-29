@@ -156,7 +156,7 @@ system keychain. What calls cost is counted for all your repositories together, 
 (`CODIST_CLOUD_DAILY_LIMIT`, dollars or `none`); past it Codist waits until midnight. A service whose prices Codist
 does not know needs `CODIST_CLOUD_PRICE="in,out"`, in dollars per million tokens. A service out of its own limit
 waits too, until the time the service gives: Gemini's free tier, for one, allows 20 requests a day for each model,
-and a review reads a commit in one to ten. `codist doctor` says whether the service takes the key.
+and on the maze lab a commit took 1 to 5 (each finding's second look is a call too). `codist doctor` says whether the service takes the key.
 
 ## Known issues
 
