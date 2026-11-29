@@ -25,7 +25,7 @@ func (a *App) repoReport(w http.ResponseWriter, r *http.Request) {
 		langs[ext]++
 		if strings.HasSuffix(f, ".java") {
 			javaFiles++
-			if strings.Contains(f, "/src/test/") {
+			if strings.Contains("/"+f, "/src/test/") {
 				testFiles++
 			}
 		}
