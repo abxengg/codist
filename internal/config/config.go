@@ -25,17 +25,21 @@ type Config struct {
 	Addr    string   // listen address, 127.0.0.1 only by default: there is no login
 	Hosts   []string // host names besides this machine's that pages may reach Codist by (CODIST_HOSTS); never from the repository
 
-	ModelURL  string // the model server the user runs, e.g. Ollama
-	Model     string // model name on that server
-	ModelCtx  int    // context window asked for
-	ModelOff  bool   // review with rules only
-	PollMs    int    // how often to look for new commits
-	MaxFiles  int    // files per commit the model reviews; rules see all of them
-	History   int    // how many recent commits the model reads in the background; 0 means all. Code checks cover every commit
-	Behaviour bool   // run the changed methods before and after each recent commit; off unless turned on, since it runs the project's code
-	Deep      bool   // when the model has nothing else to read, read recent commits again through each specialist lens
-	Older     bool   // when the model has nothing else to read, read the commits older than History too, newest first
-	Twice     bool   // read every commit's files twice and keep what only the second reading finds, not only risky ones
+	ModelURL string // the model server the user runs, e.g. Ollama
+	Model    string // model name on that server
+	ModelCtx int    // context window asked for
+	// Cloud is a cloud service the person turned on for this repository (codist-cloud): a name such as gemini or
+	// anthropic, or an https:// address. Every model call then goes there, with the person's own key. "" means the
+	// model server at ModelURL, the default.
+	Cloud     string
+	ModelOff  bool // review with rules only
+	PollMs    int  // how often to look for new commits
+	MaxFiles  int  // files per commit the model reviews; rules see all of them
+	History   int  // how many recent commits the model reads in the background; 0 means all. Code checks cover every commit
+	Behaviour bool // run the changed methods before and after each recent commit; off unless turned on, since it runs the project's code
+	Deep      bool // when the model has nothing else to read, read recent commits again through each specialist lens
+	Older     bool // when the model has nothing else to read, read the commits older than History too, newest first
+	Twice     bool // read every commit's files twice and keep what only the second reading finds, not only risky ones
 	Ignore    []string
 	OpenPage  bool
 	FromLua   bool // a config.lua was found and read
@@ -71,8 +75,8 @@ func Load(repo string) (Config, error) {
 		}
 		c.FromLua, c.LuaSource = true, path
 		// The file comes with the repository. What runs its code or sends it to another machine waits for the person.
-		if (c.Behaviour || !Local(c.ModelURL, nil)) && !store.Trusted(cmp.Or(os.Getenv("CODIST_DATA_DIR"), c.DataDir), repo) {
-			c.Behaviour, c.ModelURL, c.Held = false, Defaults(repo).ModelURL, true
+		if (c.Behaviour || !Local(c.ModelURL, nil) || c.Cloud != "") && !store.Trusted(cmp.Or(os.Getenv("CODIST_DATA_DIR"), c.DataDir), repo) {
+			c.Behaviour, c.ModelURL, c.Cloud, c.Held = false, Defaults(repo).ModelURL, "", true
 		}
 	}
 	c.applyEnv()
@@ -114,6 +118,9 @@ func (c *Config) applyLua(src string) error {
 		}
 		if v, ok := m.RawGetString("name").(lua.LString); ok {
 			c.Model = string(v)
+		}
+		if v, ok := m.RawGetString("service").(lua.LString); ok {
+			c.Cloud = string(v)
 		}
 		if v, ok := m.RawGetString("context").(lua.LNumber); ok {
 			c.ModelCtx = int(v)
@@ -160,6 +167,14 @@ func (c *Config) applyEnv() {
 	}
 	if v, err := strconv.Atoi(os.Getenv("CODIST_POLL_MS")); err == nil && v > 0 {
 		c.PollMs = v
+	}
+	// CODIST_CLOUD turns a cloud service on for one run, or off ("off") even when config.lua names one.
+	switch v := strings.TrimSpace(os.Getenv("CODIST_CLOUD")); strings.ToLower(v) {
+	case "":
+	case "off", "none", "local", "0", "false":
+		c.Cloud = ""
+	default:
+		c.Cloud = v
 	}
 	if v := strings.ToLower(os.Getenv("CODIST_MODEL_REVIEW")); v == "false" || v == "0" || v == "off" {
 		c.ModelOff = true

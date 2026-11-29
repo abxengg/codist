@@ -30,6 +30,7 @@ func (a *App) status(w http.ResponseWriter, r *http.Request) {
 		"tracking": branch, "head": head, "model": a.cfg.Model, "llmProblem": problem, "canPull": !a.cfg.ModelOff && !modelOK && canPull(note),
 		"graphSource": head, "graphBuiltAt": time.Now().UnixMilli(), "canFix": !a.cfg.ModelOff && modelOK && view == "", "user": "",
 		"rules": 15, "models": map[string]string{"review": a.cfg.Model, "summary": a.cfg.Model, "fix": a.cfg.Model, "ask": a.cfg.Model},
+		"cloud": a.cfg.Cloud, // the cloud service the person turned on for this repository, or "" for their own model server
 		"types": len(ix.Types), "behaviour": a.runner != nil, "modelUsage": review.Usage(a.store), "riskModel": a.riskModel(),
 	})
 }

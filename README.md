@@ -144,7 +144,18 @@ The script runs with no file, network or OS access. Because the file comes with 
 wait for your word: `behaviour = true`, which runs the repository's code, and a `model.url` on another machine,
 which sends your code there. Run `codist trust` in the repository once to agree. Environment variables override it for one run:
 `PORT`, `CODIST_MODEL`, `CODIST_MODEL_URL`, `CODIST_MODEL_REVIEW=false`, `CODIST_HISTORY`, `CODIST_OLDER=1`, `CODIST_TWICE=1`, `CODIST_FIRST_WORD`, `CODIST_BEHAVIOUR=1`,
-`CODIST_DATA_DIR`, `CODIST_LOG=debug`, `CODIST_LOG_JSON=1`.
+`CODIST_DATA_DIR`, `CODIST_LOG=debug`, `CODIST_LOG_JSON=1`, `CODIST_CLOUD`.
+
+**A cloud model, only if you choose one.** By default Codist uses the model server you run, and your code stays on
+your machine. To review one repository with a cloud model and your own key, name the service in its config.lua:
+`model = { service = "gemini", name = "gemini-3-flash-preview" }`. The service is `anthropic`, `openai`, `gemini`,
+`openrouter`, `groq`, `mistral` or an `https://` address. Like a `model.url` on another machine, it waits for
+`codist trust`. `CODIST_CLOUD=gemini` turns a service on for one run, and `CODIST_CLOUD=off` turns it off whatever
+the file says. The key comes from `CODIST_MODEL_KEY`, the service's own variable (such as `GEMINI_API_KEY`) or the
+system keychain. What calls cost is counted for all your repositories together, with a limit of $5 a day
+(`CODIST_CLOUD_DAILY_LIMIT`, dollars or `none`); past it Codist waits until midnight. A service whose prices Codist
+does not know needs `CODIST_CLOUD_PRICE="in,out"`, in dollars per million tokens. `codist doctor` says whether the
+service takes the key.
 
 ## Known issues
 

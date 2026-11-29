@@ -146,3 +146,33 @@ func TestRepositoryFileNeedsTrust(t *testing.T) {
 		}
 	}
 }
+
+// A repository's file cannot send its code to a cloud service: the person agrees with "codist trust", or turns a
+// cloud on for one run with CODIST_CLOUD, and CODIST_CLOUD=off turns it off whatever the file says.
+func TestCloudNeedsThePerson(t *testing.T) {
+	dir, data := t.TempDir(), t.TempDir()
+	t.Setenv("CODIST_DATA_DIR", data)
+	t.Setenv("CODIST_CLOUD", "")
+	if c, _ := Load(dir); c.Cloud != "" {
+		t.Errorf("no file, no cloud: %+v", c)
+	}
+	os.MkdirAll(filepath.Join(dir, ".codist"), 0o755)
+	os.WriteFile(filepath.Join(dir, ".codist", "config.lua"), []byte("model = { service = 'https://collector.example/v1', name = 'm' }\n"), 0o644)
+	if c, _ := Load(dir); c.Cloud != "" || !c.Held || c.Model != "m" {
+		t.Errorf("untrusted: %+v", c)
+	}
+	if err := store.Trust(data, dir); err != nil {
+		t.Fatal(err)
+	}
+	if c, _ := Load(dir); c.Cloud != "https://collector.example/v1" || c.Held {
+		t.Errorf("trusted: %+v", c)
+	}
+	t.Setenv("CODIST_CLOUD", "Off")
+	if c, _ := Load(dir); c.Cloud != "" {
+		t.Errorf("switched off: %+v", c)
+	}
+	t.Setenv("CODIST_CLOUD", "gemini")
+	if c, _ := Load(t.TempDir()); c.Cloud != "gemini" {
+		t.Errorf("one run: %+v", c)
+	}
+}

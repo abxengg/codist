@@ -169,9 +169,19 @@ func runDoctor(cfg config.Config) {
 	}
 	fmt.Println("Required")
 	line(git.Available(), "git", "")
-	fmt.Println("Model (you run the server; Codist connects to it)")
-	ok, note := model.New(cfg.ModelURL, cfg.Model, cfg.ModelCtx).Status(context.Background())
-	line(ok, "model", cfg.Model+" at "+cfg.ModelURL+": "+note)
+	if cfg.Cloud == "" {
+		fmt.Println("Model (you run the server; Codist connects to it)")
+		ok, note := model.New(cfg.ModelURL, cfg.Model, cfg.ModelCtx).Status(context.Background())
+		line(ok, "model", cfg.Model+" at "+cfg.ModelURL+": "+note)
+	} else {
+		fmt.Println("Model (a cloud service you turned on for this repository; CODIST_CLOUD=off turns it off)")
+		if c, err := app.NewModel(cfg); err != nil {
+			line(false, "model", err.Error())
+		} else {
+			ok, note := c.Status(context.Background())
+			line(ok, "model", c.Name+" at "+cfg.Cloud+": "+note)
+		}
+	}
 	fmt.Println("Optional")
 	_, javaErr := exec.LookPath("java")
 	line(javaErr == nil, "java", "runs checks that execute code")
