@@ -8,7 +8,7 @@ require github.com/yuin/gopher-lua v1.1.2
 
 require (
 	github.com/abxengg/codist-behaviour v0.6.0
-	github.com/abxengg/codist-cloud v0.0.0-20261129181329-4585a5a10f23
+	github.com/abxengg/codist-cloud v0.0.0-20261129181949-d8c33d370a01
 	github.com/abxengg/codist-git v0.7.0
 	github.com/abxengg/codist-java v0.6.0
 	github.com/abxengg/codist-model v0.8.1-0.20261128210257-831670580226
