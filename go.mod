@@ -8,6 +8,7 @@ require github.com/yuin/gopher-lua v1.1.2
 
 require (
 	github.com/abxengg/codist-behaviour v0.6.0
+	github.com/abxengg/codist-cloud v0.0.0-20261129181329-4585a5a10f23
 	github.com/abxengg/codist-git v0.7.0
 	github.com/abxengg/codist-java v0.6.0
 	github.com/abxengg/codist-model v0.8.1-0.20261128210257-831670580226
@@ -16,7 +17,6 @@ require (
 )
 
 require (
-	github.com/abxengg/codist-cloud v0.0.0-20261129165858-8df06bc38344 // indirect
 	github.com/anthropics/anthropic-sdk-go/v2 v2.15.0 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/buger/jsonparser v1.1.2 // indirect

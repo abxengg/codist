@@ -154,8 +154,9 @@ your machine. To review one repository with a cloud model and your own key, name
 the file says. The key comes from `CODIST_MODEL_KEY`, the service's own variable (such as `GEMINI_API_KEY`) or the
 system keychain. What calls cost is counted for all your repositories together, with a limit of $5 a day
 (`CODIST_CLOUD_DAILY_LIMIT`, dollars or `none`); past it Codist waits until midnight. A service whose prices Codist
-does not know needs `CODIST_CLOUD_PRICE="in,out"`, in dollars per million tokens. `codist doctor` says whether the
-service takes the key.
+does not know needs `CODIST_CLOUD_PRICE="in,out"`, in dollars per million tokens. A service out of its own limit
+waits too, until the time the service gives: Gemini's free tier, for one, allows 20 requests a day for each model,
+and a review reads a commit in one to ten. `codist doctor` says whether the service takes the key.
 
 ## Known issues
 
